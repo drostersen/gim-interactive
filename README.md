@@ -2,7 +2,11 @@
 
 An interactive, single-page view of the **Geological Information in the Mining Value Chain Map (GiM Map)** for porphyry copper mines: 526 information nodes and 3,192 directed connections, arranged stage by stage from exploration through mining, mineral processing and closure.
 
-Static site, no server: TypeScript + Canvas, built with Vite.
+Static site, no backend: TypeScript, SVG overview and Canvas stage map, built with Vite.
+
+The overview groups nodes by the four operational units in §3.1. Dot size reflects total degree. Select an area or search the node explorer, then inspect a node for directed inputs, outputs and full traces. Overview curves show connectivity; the stage map retains the detailed column layout. Light and dark modes follow the device until overridden.
+
+Node type groups the original workbook categories for browsing (e.g. Datasets covers inputs, outputs and interpretive data). Data class uses the separate classification in §2.4, including a test-based group with individual robustness classes shown on inspection. Selections within each row are alternatives; both rows must match. Connection counts include any edge touching a match, counted once.
 
 ## The source
 
@@ -19,7 +23,7 @@ This is an unaffiliated reading aid. It is not published or endorsed by the auth
 
 - **Map** — one column per stage, four operational units left to right, edges drawn as directed curves. Unit names stay pinned to the top of the viewport at any zoom.
 - **Inspect** — hover for a summary, click for the full record: type, certainty weight, in/out degree, and clickable lists of every input and output.
-- **Trace** — highlight everything downstream or upstream of a node (473 of 526 nodes are reachable downstream of a single metallurgical parameter, so the graph is strongly connected — that result is itself informative).
+- **Trace** — explore nodes reachable downstream or upstream. Feedback loops mean a trace can reach most of the graph.
 - **Filter** — by operational unit and by certainty tier; labels appear once you are zoomed in far enough to read them.
 - **Colour** — by operational unit, or by certainty (empirical 5 / calculated 3 / interpretive 1, plus test-based classes).
 - **Share** — the URL carries the selected node and trace mode, e.g. `#node=369&trace=down`.

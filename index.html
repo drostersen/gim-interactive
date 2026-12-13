@@ -2,95 +2,95 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
-    <meta
-      name="description"
-      content="Interactive map of geological information flow across the mining value chain for porphyry copper mines, after Marín et al. (2026)."
-    />
-    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#faf9f5" />
-    <title>GiM Map — Geological Information in the Mining Value Chain</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="icon" href="/icon.svg" />
+    <title>GiM Map · Porphyry copper</title>
   </head>
   <body>
-    <header id="topbar">
-      <div class="brand">
-        <h1>GiM Map</h1>
-        <p>Geological information across the mining value chain · porphyry copper</p>
-      </div>
-      <p id="stats" class="stats"></p>
+    <header>
+      <strong
+        ><svg
+          width="34"
+          height="34"
+          viewBox="0 0 34 34"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            d="M1 17 17 8 33 17 17 26Z M1 23 17 32 33 23 M1 11 17 2 33 11"
+          /></svg
+        >GiM Map</strong
+      >
+      <a href="stages.html" id="stages">Stage map ↗</a>
+      <button id="theme"></button>
     </header>
-
-    <aside id="sidebar">
-      <section class="block">
-        <label class="field">
-          <span class="field-label">Search nodes</span>
-          <input
-            id="search"
-            type="search"
-            placeholder="e.g. density, BWI, block model"
-            autocomplete="off"
-            spellcheck="false"
-          />
-        </label>
-        <ul id="results" class="results"></ul>
-      </section>
-
-      <section class="block">
-        <div class="block-head">
-          <h2>Operational units</h2>
-          <button id="units-all" class="ghost">all</button>
+    <main>
+      <section>
+        <div class="intro">
+          <small>Porphyry copper · Mining value chain</small>
+          <h1>Geological information flow</h1>
+          <svg viewBox="0 0 400 115" aria-hidden="true">
+            <circle cx="301" cy="48" r="31" fill="var(--sun)" />
+            <path
+              fill="var(--sky)"
+              opacity=".6"
+              d="M0 110 97 67 136 80 225 27 253 50 272 44 332 78 400 54V115H0Z"
+            />
+            <path
+              fill="var(--ridge)"
+              d="M0 105 106 80 160 89 248 62 305 81 369 43 400 58V115H0Z"
+            />
+            <path
+              fill="var(--sun)"
+              opacity=".64"
+              d="M0 115 115 87 217 103 336 72 400 96V115Z"
+            />
+            <path
+              fill="var(--thread)"
+              opacity=".66"
+              d="M0 115 104 100 201 112 306 102 400 77V115Z"
+            />
+          </svg>
         </div>
-        <ul id="unit-filters" class="chips"></ul>
-      </section>
-
-      <section class="block">
-        <div class="block-head">
-          <h2>Certainty</h2>
-          <button id="tiers-all" class="ghost">all</button>
-        </div>
-        <ul id="tier-filters" class="chips"></ul>
-      </section>
-
-      <section class="block">
-        <h2>Colour by</h2>
-        <div class="segmented" role="group" aria-label="Colour by">
-          <button data-mode="unit" class="active">Unit</button>
-          <button data-mode="certainty">Certainty</button>
+        <div id="filters"></div>
+        <div id="map"></div>
+        <div class="legend">
+          Each dot is a node. Larger dots have more connections.<br />Tap an
+          area to explore it or a dot to inspect its connections.
         </div>
       </section>
-
-      <section class="block zoom">
-        <h2>View</h2>
+      <aside id="explore">
         <div class="row">
-          <button id="zoom-out" aria-label="Zoom out">−</button>
-          <button id="zoom-in" aria-label="Zoom in">+</button>
-          <button id="fit">Fit</button>
+          <h2>Node explorer</h2>
+          <button id="reset">Reset</button>
         </div>
-      </section>
-
-      <footer class="attribution">
-        <p id="citation"></p>
-        <p class="licence">
-          Graph data and map: <a href="https://doi.org/10.1007/s42461-026-01765-z" target="_blank" rel="noreferrer">Marín et
-          al. (2026)</a>, CC BY 4.0. This visualization is an unaffiliated reading aid, not a publication by the authors.
-        </p>
-      </footer>
-    </aside>
-
-    <main id="stage">
-      <canvas id="canvas" aria-label="Directed graph of the GiM Map"></canvas>
-      <div id="tooltip" class="tooltip" role="status" hidden></div>
-      <div id="hint" class="hint">drag to pan · scroll to zoom · click a node</div>
-      <div id="detail" class="detail" hidden>
-        <button id="detail-close" class="close" aria-label="Close">×</button>
-        <div id="detail-body"></div>
-      </div>
-      <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle panel">
-        <span></span><span></span><span></span>
-      </button>
+        <input
+          type="search"
+          placeholder="Search nodes or stages…"
+          aria-label="Search nodes or stages"
+        />
+        <div id="areas"></div>
+        <p id="summary" role="status"></p>
+        <div id="results"></div>
+      </aside>
     </main>
-
-    <script type="module" src="/src/main.ts"></script>
+    <footer>
+      Independent adaptation of
+      <a href="https://doi.org/10.1007/s42461-026-01765-z"
+        >Marín et al. (2026) · GiM Map, Online Resource 1</a
+      >
+      · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
+      Layout and groupings adapted, weights reconstructed from Tables 2–3. No
+      author endorsement implied.
+    </footer>
+    <dialog>
+      <div class="row">
+        <button id="back">← Back</button><button id="close">Close ×</button>
+      </div>
+      <article></article>
+    </dialog>
+    <script type="module" src="/src/explorer.ts"></script>
   </body>
 </html>

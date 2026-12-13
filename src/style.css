@@ -1,5 +1,5 @@
 :root {
-  --bg: #faf9f5;
+  --bg: #f8f2e7;
   --panel: #fffdf9;
   --ink: #26221d;
   --body: #3c3630;
@@ -696,4 +696,21 @@ a {
   .stats {
     display: none;
   }
+}
+
+#theme {width:auto;min-height:40px;padding-inline:12px}
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --bg:#161b24; --panel:#202731; --ink:#f9eeda; --body:#eee4d8;
+  --muted:#c2b6aa; --line:#40434a; --line-strong:#605956; --accent:#ff996b;
+}
+[data-theme=dark] :is(button,#search,.hint,.trace-banner,.sidebar-toggle):not(.active) {
+  color:var(--ink);background:var(--panel);border-color:var(--line-strong);
+}
+[data-theme=dark] .segmented button.active {background:var(--ink);color:var(--bg)}
+[data-theme=dark] a {color:var(--accent)}
+[data-theme=dark] :is(.dot,.eyebrow,.hint-unit) {filter:brightness(1.65)}
+@media(max-width:860px){
+  #sidebar.open ~ #stage .sidebar-toggle {left:auto;right:10px;z-index:21}
+  #sidebar.open ~ #stage .sidebar-toggle span {background:var(--ink)}
 }

@@ -1,4 +1,5 @@
 import "./style.css";
+import "./theme";
 import {
   TIERS,
   TIER_COLORS,
@@ -492,7 +493,7 @@ canvas.addEventListener("pointerdown", (event) => {
 
 canvas.addEventListener("pointermove", (event) => {
   const rect = canvas.getBoundingClientRect();
-  activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+  if (activePointers.has(event.pointerId)) activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
 
   if (activePointers.size >= 2) {
     // pinch zoom
@@ -531,12 +532,15 @@ canvas.addEventListener("pointermove", (event) => {
 function endPointer(event: PointerEvent): void {
   activePointers.delete(event.pointerId);
   delete canvas.dataset.pinch;
-  if (dragging && !moved) {
+  if (dragging && !moved && event.type === "pointerup") {
     const rect = canvas.getBoundingClientRect();
     const id = hitTest(event.clientX - rect.left, event.clientY - rect.top);
     select(id, { center: false });
   }
-  if (activePointers.size === 0) {
+  if (activePointers.size === 1) {
+    const [remaining] = activePointers.values();
+    pointerStart = { ...remaining, tx: view.tx, ty: view.ty };
+  } else if (activePointers.size === 0) {
     dragging = false;
     canvas.classList.remove("grabbing");
   }
@@ -605,8 +609,7 @@ searchEl.addEventListener("input", () => {
 });
 
 el<HTMLButtonElement>("units-all").addEventListener("click", () => {
-  const all = state.unitsOn.size === units.length;
-  state.unitsOn = all ? new Set([units[0]]) : new Set(units);
+  state.unitsOn = new Set(units);
   refreshChips();
   recomputeVisible();
   updateEmphasis();
@@ -614,8 +617,7 @@ el<HTMLButtonElement>("units-all").addEventListener("click", () => {
 });
 
 el<HTMLButtonElement>("tiers-all").addEventListener("click", () => {
-  const all = state.tiersOn.size === TIERS.length;
-  state.tiersOn = all ? new Set(TIERS) : new Set(TIERS);
+  state.tiersOn = new Set(TIERS);
   refreshChips();
   recomputeVisible();
   updateEmphasis();
@@ -658,6 +660,8 @@ window.addEventListener("keydown", (event) => {
   else if (event.key === "Escape") select(null);
 });
 
+window.addEventListener("themechange", schedule);
+canvas.addEventListener("pointerdown", () => sidebar.classList.remove("open"));
 window.addEventListener("resize", () => {
   const before = renderer.size;
   const centre = screenToWorld(before.width / 2, before.height / 2);

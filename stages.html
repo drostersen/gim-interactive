@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      name="description"
+      content="Interactive map of geological information flow across the mining value chain for porphyry copper mines, after Marín et al. (2026)."
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#faf9f5" />
+    <title>GiM Map — Geological Information in the Mining Value Chain</title>
+  </head>
+  <body>
+    <header id="topbar">
+      <div class="brand">
+        <h1><a href="./">← Overview</a></h1>
+        <p>Geological information across the mining value chain · porphyry copper</p>
+      </div>
+      <p id="stats" class="stats"></p>
+      <button id="theme" class="icon-button"></button>
+    </header>
+
+    <aside id="sidebar">
+      <section class="block">
+        <label class="field">
+          <span class="field-label">Search nodes</span>
+          <input
+            id="search"
+            type="search"
+            placeholder="e.g. density, BWI, block model"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </label>
+        <ul id="results" class="results"></ul>
+      </section>
+
+      <section class="block">
+        <div class="block-head">
+          <h2>Operational units</h2>
+          <button id="units-all" class="ghost">all</button>
+        </div>
+        <ul id="unit-filters" class="chips"></ul>
+      </section>
+
+      <section class="block">
+        <div class="block-head">
+          <h2>Certainty</h2>
+          <button id="tiers-all" class="ghost">all</button>
+        </div>
+        <ul id="tier-filters" class="chips"></ul>
+      </section>
+
+      <section class="block">
+        <h2>Colour by</h2>
+        <div class="segmented" role="group" aria-label="Colour by">
+          <button data-mode="unit" class="active">Unit</button>
+          <button data-mode="certainty">Certainty</button>
+        </div>
+      </section>
+
+      <section class="block zoom">
+        <h2>View</h2>
+        <div class="row">
+          <button id="zoom-out" aria-label="Zoom out">−</button>
+          <button id="zoom-in" aria-label="Zoom in">+</button>
+          <button id="fit">Fit</button>
+        </div>
+      </section>
+
+      <footer class="attribution">
+        <p id="citation"></p>
+        <p class="licence">
+          Graph data and map: <a href="https://doi.org/10.1007/s42461-026-01765-z" target="_blank" rel="noreferrer">Marín et
+          al. (2026)</a>, CC BY 4.0. This visualization is an unaffiliated reading aid, not a publication by the authors.
+        </p>
+      </footer>
+    </aside>
+
+    <main id="stage">
+      <canvas id="canvas" aria-label="Directed graph of the GiM Map"></canvas>
+      <div id="tooltip" class="tooltip" role="status" hidden></div>
+      <div id="hint" class="hint">drag to pan · scroll to zoom · click a node</div>
+      <div id="detail" class="detail" hidden>
+        <button id="detail-close" class="close" aria-label="Close">×</button>
+        <div id="detail-body"></div>
+      </div>
+      <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle panel">
+        <span></span><span></span><span></span>
+      </button>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

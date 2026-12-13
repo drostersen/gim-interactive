@@ -53,10 +53,10 @@ export const edges = raw.edges as unknown as Array<[number, number]>;
 
 /** Palette for the four operational units. */
 export const UNIT_COLORS: Record<Unit, string> = {
-  "Exploration and Development": "#1f8f86",
-  "Geology Process Optimization": "#7a52c7",
-  "Mine Plan Optimization": "#d97a2b",
-  "Metallurgical Process Optimization": "#2f6fd0",
+  "Exploration and Development": "#aa4825",
+  "Geology Process Optimization": "#087b75",
+  "Mine Plan Optimization": "#ac730b",
+  "Metallurgical Process Optimization": "#66568e",
 };
 
 /** Palette for the certainty tiers (weights from Tables 2–3 of the paper). */
@@ -72,7 +72,7 @@ export const TIER_LABELS: Record<Tier, string> = {
   Empirical: "Empirical (5)",
   "Calculated/Derived": "Calculated (3)",
   Interpretive: "Interpretive (1)",
-  Test: "Test-based (2–5)",
+  Test: "Test-based (1–5)",
   Unscored: "Unscored",
 };
 

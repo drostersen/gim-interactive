@@ -25,9 +25,13 @@ export interface RenderState {
   query: string;
 }
 
-const BG = "#faf9f5";
-const INK = "#2c2823";
-const MUTED = "#8a8278";
+let BG: string, INK: string, MUTED: string, accent: string;
+const daylight = {...UNIT_COLORS};
+const night = {
+  'Exploration and Development':'#ff996b', 'Geology Process Optimization':'#5ed4c1',
+  'Mine Plan Optimization':'#f0c061', 'Metallurgical Process Optimization':'#b7a6fc',
+};
+let palette = daylight;
 
 function hexToRgb(hex: string): [number, number, number] {
   const value = hex.replace("#", "");
@@ -44,7 +48,7 @@ export function rgba(hex: string, alpha: number): string {
 }
 
 export function colorOf(node: GimNode, mode: ColorMode): string {
-  return mode === "unit" ? UNIT_COLORS[node.unit] : TIER_COLORS[tierOf(node)];
+  return mode === "unit" ? palette[node.unit] : TIER_COLORS[tierOf(node)];
 }
 
 export function radiusOf(node: GimNode): number {
@@ -96,6 +100,12 @@ export class Renderer {
 
   draw(view: Transform, state: RenderState): void {
     const { ctx } = this;
+    const style = getComputedStyle(document.documentElement);
+    palette = document.documentElement.dataset.theme === 'dark' ? night : daylight;
+    BG = style.getPropertyValue('--bg').trim();
+    INK = style.getPropertyValue('--ink').trim();
+    MUTED = style.getPropertyValue('--muted').trim();
+    accent = style.getPropertyValue('--accent').trim();
     this.resize();
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     ctx.fillStyle = BG;
@@ -130,7 +140,7 @@ export class Renderer {
     const vp = this.visibleViewport(view);
     for (const band of this.layout.bands) {
       if (band.x + band.width < vp.x0 || band.x > vp.x1) continue;
-      ctx.fillStyle = rgba(UNIT_COLORS[band.unit], 0.045);
+      ctx.fillStyle = rgba(palette[band.unit], 0.045);
       ctx.fillRect(band.x, band.y, band.width, band.height);
     }
   }
@@ -163,9 +173,8 @@ export class Renderer {
 
       // Clear the sidebar toggle on narrow screens.
       const y = this.width < 860 ? 46 : 14;
-      ctx.fillStyle = UNIT_COLORS[band.unit];
+      ctx.fillStyle = palette[band.unit];
       ctx.fillRect(left + 8, y - 3, 6, 6);
-      ctx.fillStyle = UNIT_COLORS[band.unit];
       ctx.fillText(text, left + 19, y + 0.5);
     }
   }
@@ -212,7 +221,7 @@ export class Renderer {
       clamped.forEach((text, i) => {
         ctx.fillText(text, column.x + 6, top + i * lineHeight);
       });
-      ctx.fillStyle = rgba(UNIT_COLORS[column.unit], 0.55);
+      ctx.fillStyle = rgba(palette[column.unit], 0.55);
       ctx.fillRect(column.x + 6, top - size * 0.75, Math.min(30, room * 0.4), 1.4);
     }
   }
@@ -241,7 +250,7 @@ export class Renderer {
     // Dimmed base layer: everything that is not part of the current emphasis.
     const baseAlpha = hasEmphasis ? 0.07 : state.visible ? 0.16 : 0.13;
     const base = this.edgePath(state, (key) => !hasEmphasis || !emphasized!.has(key));
-    ctx.strokeStyle = hasEmphasis ? rgba("#4a443c", baseAlpha) : rgba("#6b655c", baseAlpha);
+    ctx.strokeStyle = rgba(MUTED, baseAlpha);
     ctx.lineWidth = Math.max(0.5, 0.9 / scale);
     ctx.stroke(base);
 
@@ -249,7 +258,7 @@ export class Renderer {
       // A trace can light up most of the graph; thin it out as the set grows.
       const strength = Math.min(0.75, Math.max(0.16, 700 / emphasized!.size));
       const hot = this.edgePath(state, (key) => emphasized!.has(key));
-      ctx.strokeStyle = rgba("#b4462c", strength);
+      ctx.strokeStyle = rgba(accent, strength);
       ctx.lineWidth = Math.max(0.7, (0.9 + strength) / scale);
       ctx.stroke(hot);
     }
@@ -261,7 +270,7 @@ export class Renderer {
         state,
         (_key, s, t) => s === hover || t === hover,
       );
-      ctx.strokeStyle = rgba("#b4462c", 0.6);
+      ctx.strokeStyle = rgba(accent, 0.6);
       ctx.lineWidth = Math.max(0.9, 1.3 / scale);
       ctx.stroke(hot);
     }
@@ -332,7 +341,7 @@ export class Renderer {
         ctx.lineWidth = Math.max(1.4, 2 / scale);
         ctx.strokeStyle = rgba(BG, 0.9);
         ctx.strokeText(text, x, p.y);
-        ctx.fillStyle = "rgba(52,46,40,0.88)";
+        ctx.fillStyle = rgba(INK, 0.88);
         ctx.fillText(text, x, p.y);
       }
     }
@@ -370,7 +379,7 @@ export class Renderer {
       ctx.lineWidth = Math.max(2, 2.6 / view.scale);
       ctx.strokeStyle = rgba(BG, 0.92);
       ctx.strokeText(text, p.x + r, p.y);
-      ctx.fillStyle = id === state.selected ? INK : "#403a33";
+      ctx.fillStyle = INK;
       ctx.fillText(text, p.x + r, p.y);
     }
   }
