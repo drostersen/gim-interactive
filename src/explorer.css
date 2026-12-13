@@ -8,8 +8,6 @@
   --oxide: #087b75;
   --ochre: #ac730b;
   --sky: #66568e;
-  --ridge: #cb7546;
-  --sun: #eda950;
   --thread: #885538;
   color-scheme: light;
 }
@@ -23,8 +21,6 @@
   --oxide: #5ed4c1;
   --ochre: #f0c061;
   --sky: #b7a6fc;
-  --ridge: #954f44;
-  --sun: #ffcc94;
   --thread: #f6c9a1;
   color-scheme: dark;
 }
@@ -65,7 +61,6 @@ strong {
   font-size: 22px;
   letter-spacing: -1px;
 }
-strong svg,
 a,
 #reset,
 #copy {
@@ -104,7 +99,7 @@ button:hover,
 input:focus {
   border-color: var(--copper);
 }
-button[aria-pressed="true"]:not(.area) {
+button[aria-pressed="true"] {
   background: var(--ink);
   color: var(--sand);
   border-color: var(--ink);
@@ -124,14 +119,6 @@ aside {
   isolation: isolate;
   padding: 12px 0 22px;
   overflow: hidden;
-}
-.intro svg {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 43%;
-  z-index: -1;
-  mask-image: linear-gradient(90deg, transparent, #000 48%);
 }
 small {
   color: var(--copper);
@@ -153,7 +140,6 @@ h1 {
     serif;
   letter-spacing: -0.045em;
   margin-top: 6px;
-  max-width: 75%;
 }
 h2 {
   font-size: 21px;
@@ -183,16 +169,6 @@ h3 {
   font-size: 13px;
   min-height: 36px;
 }
-#map {
-  position: relative;
-  margin: 12px auto;
-  max-width: 860px;
-}
-#map svg {
-  display: block;
-  width: 100%;
-  overflow: visible;
-}
 .u0 {
   --unit: var(--copper);
 }
@@ -205,30 +181,95 @@ h3 {
 .u3 {
   --unit: var(--sky);
 }
-ellipse {
-  fill: var(--unit);
-  fill-opacity: 0.018;
-  stroke: var(--unit);
-  stroke-width: 0.7;
-  stroke-opacity: 0.24;
-  stroke-dasharray: 3 3;
+.toolbar {
+  margin: 14px 0 10px;
+}
+.toolbar h2 {
+  font-size: 18px;
+}
+.toolbar button {
+  padding-inline: 11px;
+  font-size: 13px;
+}
+#units {
+  display: flex;
+  gap: 4px;
+}
+#units button {
+  flex: 1;
+  padding: 4px 0;
+  color: var(--unit);
+  border: 0;
+  border-bottom: 3px solid var(--unit);
+  border-radius: 6px 6px 0 0;
+  background: transparent;
+  font-size: clamp(11px, 2.9vw, 14px);
+}
+#units button.active,
+#units button:hover {
+  background: color-mix(in srgb, var(--unit) 10%, transparent);
+}
+#viewport {
+  height: clamp(380px, 55dvh, 650px);
+  overflow: auto;
+  scrollbar-color: var(--dust) var(--paper);
+  background: var(--paper);
+  border-radius: 0 0 12px 12px;
+  margin-bottom: 10px;
+}
+#map {
+  position: relative;
+}
+#map svg {
+  display: block;
+}
+#map button {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  background: transparent;
+  color: var(--unit);
+  font-size: 12px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  padding: 5px;
+}
+.vertical #map button {
+  text-align: left;
+}
+#map button:hover,
+#map button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--unit) 13%, transparent);
+}
+@media (max-width: 375px) {
+  .toolbar button {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+  .toolbar h2 {
+    font-size: 16px;
+  }
 }
 .flow {
   fill: none;
   stroke: var(--thread);
-  stroke-width: 0.55;
-  opacity: 0.21;
+  stroke-width: 0.75;
+  opacity: 0.35;
   pointer-events: none;
 }
 .f0 {
-  opacity: 0.045;
+  opacity: 0.025;
 }
 .f1 {
-  opacity: 0.12;
+  opacity: 0.1;
 }
 #map circle {
   fill: var(--unit);
-  stroke: var(--sand);
+  stroke: var(--paper);
   stroke-width: 1;
   cursor: pointer;
 }
@@ -249,27 +290,6 @@ ellipse {
 }
 #map #focus circle {
   stroke-width: 2;
-}
-#map .area {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  white-space: nowrap;
-  color: var(--unit);
-  border-color: transparent;
-  background: var(--sand);
-  font-size: clamp(14px, 1.4vw, 19px);
-  font-weight: 650;
-  letter-spacing: -0.4px;
-  padding: 3px 9px;
-}
-#map .area:hover,
-#map .area[aria-pressed="true"] {
-  border-color: currentColor;
-}
-.area b {
-  font:
-    500 0.85em ui-monospace,
-    monospace;
 }
 .legend,
 footer,
@@ -404,9 +424,6 @@ body:has(dialog[open]) {
   strong {
     font-size: 18px;
   }
-  strong svg {
-    width: 27px;
-  }
   header a,
   #theme {
     font-size: 13px;
@@ -421,12 +438,8 @@ body:has(dialog[open]) {
   .intro {
     padding-bottom: 12px;
   }
-  .intro svg {
-    width: 55%;
-  }
   h1 {
     font-size: clamp(26px, 6.9vw, 34px);
-    max-width: 70%;
   }
   small {
     font-size: 10px;
@@ -446,14 +459,6 @@ body:has(dialog[open]) {
     font-size: 12px;
     padding: 5px 9px;
     min-height: 36px;
-  }
-  #map {
-    margin: 12px auto 4px;
-  }
-  #map .area {
-    font-size: clamp(12px, 3.6vw, 18px);
-    min-height: 30px;
-    padding: 0 4px;
   }
   aside {
     position: static;

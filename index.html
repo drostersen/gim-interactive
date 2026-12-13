@@ -4,26 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="noindex,nofollow" />
-    <link rel="icon" href="/icon.svg" />
+    <link rel="icon" href="data:," />
     <title>GiM Map · Porphyry copper</title>
   </head>
   <body>
     <header>
-      <strong
-        ><svg
-          width="34"
-          height="34"
-          viewBox="0 0 34 34"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-        >
-          <path
-            d="M1 17 17 8 33 17 17 26Z M1 23 17 32 33 23 M1 11 17 2 33 11"
-          /></svg
-        >GiM Map</strong
-      >
-      <a href="stages.html" id="stages">Stage map ↗</a>
+      <strong>GiM Map</strong>
+      <a href="#explore">Node explorer</a>
       <button id="theme"></button>
     </header>
     <main>
@@ -31,34 +18,27 @@
         <div class="intro">
           <small>Porphyry copper · Mining value chain</small>
           <h1>Geological information flow</h1>
-          <svg viewBox="0 0 400 115" aria-hidden="true">
-            <circle cx="301" cy="48" r="31" fill="var(--sun)" />
-            <path
-              fill="var(--sky)"
-              opacity=".6"
-              d="M0 110 97 67 136 80 225 27 253 50 272 44 332 78 400 54V115H0Z"
-            />
-            <path
-              fill="var(--ridge)"
-              d="M0 105 106 80 160 89 248 62 305 81 369 43 400 58V115H0Z"
-            />
-            <path
-              fill="var(--sun)"
-              opacity=".64"
-              d="M0 115 115 87 217 103 336 72 400 96V115Z"
-            />
-            <path
-              fill="var(--thread)"
-              opacity=".66"
-              d="M0 115 104 100 201 112 306 102 400 77V115Z"
-            />
-          </svg>
         </div>
         <div id="filters"></div>
-        <div id="map"></div>
+        <div class="row toolbar">
+          <h2>Stage map</h2>
+          <div role="group" aria-label="Map orientation">
+            <button data-layout="vertical">↓ Vertical</button>
+            <button data-layout="horizontal">→ Horizontal</button>
+          </div>
+        </div>
+        <nav id="units" aria-label="Jump to operational unit"></nav>
+        <div
+          id="viewport"
+          tabindex="0"
+          role="region"
+          aria-label="Scrollable stage map"
+        >
+          <div id="map"></div>
+        </div>
         <div class="legend">
-          Each dot is a node. Larger dots have more connections.<br />Tap an
-          area to explore it or a dot to inspect its connections.
+          Select a stage name to browse its nodes or a dot to see its
+          connections. Larger dots have more connections.
         </div>
       </section>
       <aside id="explore">

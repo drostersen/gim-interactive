@@ -4,7 +4,7 @@ An interactive, single-page view of the **Geological Information in the Mining V
 
 Static site, no backend: TypeScript, SVG overview and Canvas stage map, built with Vite.
 
-The overview groups nodes by the four operational units in §3.1. Dot size reflects total degree. Select an area or search the node explorer, then inspect a node for directed inputs, outputs and full traces. Overview curves show connectivity; the stage map retains the detailed column layout. Light and dark modes follow the device until overridden.
+The front page groups stages by the four operational units in §3.1. The stage map runs vertically on small screens and horizontally on larger screens, with a direction toggle. Dot size reflects total degree, capped to fit dense stages. Jump to an operational unit, select a stage or search the node explorer, then inspect a node for directed inputs, outputs and full traces. Light and dark modes follow the device until overridden.
 
 Node type groups the original workbook categories for browsing (e.g. Datasets covers inputs, outputs and interpretive data). Data class uses the separate classification in §2.4, including a test-based group with individual robustness classes shown on inspection. Selections within each row are alternatives; both rows must match. Connection counts include any edge touching a match, counted once.
 

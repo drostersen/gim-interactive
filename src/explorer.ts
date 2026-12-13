@@ -1,5 +1,6 @@
 import "./explorer.css";
 import "./theme";
+import { StageMap } from "./stage-map";
 import {
   byId,
   edges,
@@ -15,7 +16,6 @@ const get = (id: string) => document.getElementById(id)!;
 const input = document.querySelector("input")!;
 const dialog = document.querySelector("dialog")!;
 const article = document.querySelector("article")!;
-const names = ["Exploration", "Geology", "Mine planning", "Metallurgy"];
 const unit = (n: GimNode) => units.indexOf(n.unit);
 const escape = (s: string) =>
   s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
@@ -59,94 +59,18 @@ let area = -1;
 let current: number | undefined;
 const trail: number[] = [];
 const ordered = [...nodes].sort((a, b) => b.in + b.out - a.in - a.out);
-const clusters = names.map((_, i) => ordered.filter((n) => unit(n) === i));
-
-// Golden-angle packing keeps the most connected nodes near the centre.
-// Coordinates stay fixed while the user changes the highlight.
-const positions = new Map<number, { x: number; y: number }>();
-const centres = [
-  [156, 108],
-  [524, 108],
-  [156, 366],
-  [524, 366],
-];
-clusters.forEach((cluster, i) => {
-  const [cx, cy] = centres[i];
-  cluster.forEach((n, j) => {
-    const r = Math.sqrt(j / cluster.length);
-    positions.set(n.id, {
-      x: Math.round(cx + Math.cos(j * 2.4) * r * 133),
-      y: Math.round(cy + Math.sin(j * 2.4) * r * 92),
-    });
-  });
-});
-
-function draw(matches: Set<number>) {
-  const paths = ["", "", ""];
-  for (const [s, t] of edges) {
-    const a = positions.get(s)!,
-      b = positions.get(t)!;
-    const hot = matches.has(s) || matches.has(t);
-    const cross = unit(byId.get(s)!) !== unit(byId.get(t)!);
-    const bend = cross ? (a.x < b.x ? -30 : 30) : 0;
-    paths[!hot ? 0 : cross ? 1 : 2] +=
-      `M${a.x},${a.y}Q${(a.x + b.x) / 2 + bend},${(a.y + b.y) / 2 + bend} ${b.x},${b.y}`;
-  }
-  get("map").innerHTML =
-    `<svg viewBox="0 0 680 524" aria-hidden="true">
-    ${centres
-      .map(
-        ([x, y], i) => `<g class="u${i}" transform="translate(${x} ${y})">
-      ${[1, 1.055, 1.11].map((k) => `<ellipse rx="${136 * k}" ry="${95 * k}"/>`).join("")}</g>`,
-      )
-      .join("")}
-    ${paths.map((d, i) => `<path class="flow f${i}" d="${d}"/>`).join("")}
-    <g id="focus"></g>
-    ${clusters
-      .map(
-        (cluster, i) =>
-          `<g class="u${i}">${cluster
-            .map((n) => {
-              const { x, y } = positions.get(n.id)!;
-              return `<circle data-id="${n.id}" cx="${x}" cy="${y}" r="${2.7 + Math.sqrt(n.in + n.out) * 0.61}" class="${matches.has(n.id) ? "" : "dim"}"><title>${escape(n.label)}</title></circle>`;
-            })
-            .join("")}</g>`,
-      )
-      .join("")}
-  </svg>` +
-    clusters
-      .map(
-        (cluster, i) =>
-          `<button class="u${i} area" data-area="${i}" aria-pressed="${area === i}" style="left:${centres[i][0] / 6.8}%;top:${(centres[i][1] + 122) / 5.24}%">${names[i]} <b>${cluster.filter((n) => matches.has(n.id)).length}</b></button>`,
-      )
-      .join("");
-}
-
-// Preview immediate neighbours without losing the active filters.
-function preview(id?: number) {
-  const focus = get("focus");
-  if (!id) {
-    focus.replaceChildren();
-    return;
-  }
-  const a = positions.get(id)!;
-  const links = [...predecessors.get(id)!, ...successors.get(id)!].map(
-    (other) => {
-      const b = positions.get(other)!;
-      return `M${a.x},${a.y}L${b.x},${b.y}`;
-    },
-  );
-  focus.innerHTML = `<path d="${links.join("")}"/><circle cx="${a.x}" cy="${a.y}" r="13"/>`;
-}
+const map = new StageMap(get("viewport"), get("map"), get("units"), inspect);
 for (const panel of [get("map"), get("results")]) {
   panel.onpointerover = (e) => {
     if (e.pointerType === "touch") return;
     const item = (e.target as Element).closest<HTMLElement>(
       "[data-id],[data-node]",
     );
-    preview(item ? Number(item.dataset.id ?? item.dataset.node) : undefined);
+    map.preview(
+      item ? Number(item.dataset.id ?? item.dataset.node) : undefined,
+    );
   };
-  panel.onpointerleave = () => preview();
+  panel.onpointerleave = () => map.preview();
 }
 
 function list(items: GimNode[]) {
@@ -161,7 +85,7 @@ function render() {
   const q = input.value.trim().toLowerCase();
   const filtered = ordered.filter(
     (n) =>
-      (area === -1 || unit(n) === area) &&
+      (area === -1 || map.columns[area].nodes.includes(n.id)) &&
       (!chosen[0].size || chosen[0].has(role(n))) &&
       (!chosen[1].size || chosen[1].has(classification(n))) &&
       `${n.label} ${n.stage}`.toLowerCase().includes(q),
@@ -182,8 +106,10 @@ function render() {
       ),
     );
   get("areas").innerHTML =
-    area < 0 ? "" : `<button data-area="${area}">${units[area]} ×</button>`;
-  draw(ids);
+    area < 0
+      ? ""
+      : `<button data-area="${area}">${escape(map.columns[area].stage)} ×</button>`;
+  map.draw(ids, area);
 }
 get("filters").innerHTML = groups
   .map(
@@ -198,28 +124,6 @@ get("reset").onclick = () => {
   input.value = "";
   render();
 };
-get("map").onclick = (e) => {
-  const svg = get("map").querySelector("svg")!;
-  if (!svg.contains(e.target as Node)) return;
-  const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(
-    svg.getScreenCTM()!.inverse(),
-  );
-  let distance = 12,
-    nearest: number | undefined;
-  for (const dot of svg.querySelectorAll<SVGCircleElement>(
-    "circle[data-id]:not(.dim)",
-  )) {
-    const id = Number(dot.dataset.id);
-    const { x, y } = positions.get(id)!;
-    const d = Math.hypot(p.x - x, p.y - y);
-    if (d < distance) {
-      distance = d;
-      nearest = id;
-    }
-  }
-  if (nearest) inspect(nearest);
-};
-
 function inspect(id: number, direction?: "up" | "down") {
   const n = byId.get(id)!;
   if (current && current !== id) trail.push(current);
@@ -246,7 +150,7 @@ function inspect(id: number, direction?: "up" | "down") {
     <p>${escape(n.stage)} · ${escape(n.category ?? "")}</p>
     <p>${escape(n.testClass ?? n.dataClass ?? "")} · ${n.weight ? `Certainty ${n.weight}/5` : "Unscored"} · ${inputs.length} in / ${outputs.length} out</p>
     <div class="actions">${["Direct", "Upstream", "Downstream"].map((title, i) => `<button data-trace="${["", "up", "down"][i]}" aria-pressed="${["", "up", "down"][i] === (direction ?? "")}">${title}</button>`).join("")}</div>
-    <p><a href="stages.html${hash}">View on stage map ↗</a> · <button id="copy">Copy link</button></p>${content}`;
+    <p><a href="stages.html${hash}">Open detailed view ↗</a> · <button id="copy">Copy link</button></p>${content}`;
   get("copy").onclick = async () => {
     try {
       await navigator.clipboard.writeText(location.href);
