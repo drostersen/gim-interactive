@@ -1,0 +1,17 @@
+{
+  "name": "gim-interactive",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive map of geological information flow across the mining value chain (after Marin et al. 2026).",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "data": "python3 tools/build-data.py"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}
