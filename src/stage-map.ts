@@ -1,11 +1,13 @@
 import { edges, predecessors, successors, units, byId } from "./graph";
+import type { GimNode } from "./graph";
+import type { View } from "./explorer";
 import { computeLayout } from "./layout";
 
 const names = ["Exploration", "Geology", "Mine planning", "Metallurgy"];
 const mobile = matchMedia("(max-width: 900px)");
 type Point = { x: number; y: number };
 
-export class StageMap {
+export class StageMap implements View {
   readonly columns = computeLayout().columns;
   private positions = new Map<number, Point>();
   private vertical = mobile.matches;
@@ -82,6 +84,14 @@ export class StageMap {
     new ResizeObserver(() => this.draw(this.matches, this.selected)).observe(
       viewport,
     );
+  }
+
+  inArea(n: GimNode, area: number) {
+    return this.columns[area].nodes.includes(n.id);
+  }
+
+  areaLabel(area: number) {
+    return this.columns[area].stage;
   }
 
   private jump(index: number) {
@@ -164,7 +174,8 @@ export class StageMap {
   }
 
   preview(id?: number) {
-    const focus = this.map.querySelector("#focus")!;
+    const focus = this.map.querySelector("#focus");
+    if (!focus) return;
     if (!id) {
       focus.replaceChildren();
       return;

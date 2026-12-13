@@ -2,96 +2,78 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
-    <meta
-      name="description"
-      content="Interactive map of geological information flow across the mining value chain for porphyry copper mines, after Marín et al. (2026)."
-    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
     <link rel="icon" href="data:," />
-    <meta name="theme-color" content="#faf9f5" />
-    <title>GiM Map — Geological Information in the Mining Value Chain</title>
+    <title>Stage map · GiM Map</title>
   </head>
-  <body>
-    <header id="topbar">
-      <div class="brand">
-        <h1><a href="./">← Overview</a></h1>
-        <p>Geological information across the mining value chain · porphyry copper</p>
-      </div>
-      <p id="stats" class="stats"></p>
-      <button id="theme" class="icon-button"></button>
+  <body data-page="detail">
+    <header>
+      <a href="./" class="home">← Overview</a>
+      <strong>GiM Map</strong>
+      <button id="theme"></button>
     </header>
-
-    <aside id="sidebar">
-      <section class="block">
-        <label class="field">
-          <span class="field-label">Search nodes</span>
+    <main>
+      <section>
+        <div class="intro">
+          <small>Detailed view · 33 stages</small>
+          <h1>Stage map</h1>
+        </div>
+        <div id="filters"></div>
+        <div class="row toolbar">
+          <h2>Value-chain order</h2>
+          <div role="group" aria-label="Map orientation">
+            <button data-layout="vertical">↓ Vertical</button>
+            <button data-layout="horizontal">→ Horizontal</button>
+          </div>
+        </div>
+        <nav id="units" aria-label="Jump to operational unit"></nav>
+        <div
+          id="viewport"
+          tabindex="0"
+          role="region"
+          aria-label="Scrollable stage map"
+        >
+          <div id="map"></div>
+        </div>
+        <div class="legend">
+          Select a stage name to list its nodes or a dot to see its connections.
+          Larger dots have more connections.
+        </div>
+      </section>
+      <aside id="explore">
+        <div id="browse">
+          <div class="row">
+            <h2>Node explorer</h2>
+            <button id="reset">Reset</button>
+          </div>
           <input
-            id="search"
             type="search"
-            placeholder="e.g. density, BWI, block model"
-            autocomplete="off"
-            spellcheck="false"
+            placeholder="Search nodes or stages…"
+            aria-label="Search nodes or stages"
           />
-        </label>
-        <ul id="results" class="results"></ul>
-      </section>
-
-      <section class="block">
-        <div class="block-head">
-          <h2>Operational units</h2>
-          <button id="units-all" class="ghost">all</button>
+          <div id="areas"></div>
+          <p id="summary" role="status"></p>
+          <div id="results"></div>
         </div>
-        <ul id="unit-filters" class="chips"></ul>
-      </section>
-
-      <section class="block">
-        <div class="block-head">
-          <h2>Certainty</h2>
-          <button id="tiers-all" class="ghost">all</button>
+        <div id="detail" hidden>
+          <div class="row">
+            <button id="close">← All nodes</button>
+            <button id="back">↶ Previous node</button>
+          </div>
+          <article id="article"></article>
         </div>
-        <ul id="tier-filters" class="chips"></ul>
-      </section>
-
-      <section class="block">
-        <h2>Colour by</h2>
-        <div class="segmented" role="group" aria-label="Colour by">
-          <button data-mode="unit" class="active">Unit</button>
-          <button data-mode="certainty">Certainty</button>
-        </div>
-      </section>
-
-      <section class="block zoom">
-        <h2>View</h2>
-        <div class="row">
-          <button id="zoom-out" aria-label="Zoom out">−</button>
-          <button id="zoom-in" aria-label="Zoom in">+</button>
-          <button id="fit">Fit</button>
-        </div>
-      </section>
-
-      <footer class="attribution">
-        <p id="citation"></p>
-        <p class="licence">
-          Graph data and map: <a href="https://doi.org/10.1007/s42461-026-01765-z" target="_blank" rel="noreferrer">Marín et
-          al. (2026)</a>, CC BY 4.0. This visualization is an unaffiliated reading aid, not a publication by the authors.
-        </p>
-      </footer>
-    </aside>
-
-    <main id="stage">
-      <canvas id="canvas" aria-label="Directed graph of the GiM Map"></canvas>
-      <div id="tooltip" class="tooltip" role="status" hidden></div>
-      <div id="hint" class="hint">drag to pan · scroll to zoom · click a node</div>
-      <div id="detail" class="detail" hidden>
-        <button id="detail-close" class="close" aria-label="Close">×</button>
-        <div id="detail-body"></div>
-      </div>
-      <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle panel">
-        <span></span><span></span><span></span>
-      </button>
+      </aside>
     </main>
-
-    <script type="module" src="/src/main.ts"></script>
+    <footer>
+      Independent adaptation of
+      <a href="https://doi.org/10.1007/s42461-026-01765-z"
+        >Marín et al. (2026) · GiM Map, Online Resource 1</a
+      >
+      · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
+      Layout and groupings adapted, weights reconstructed from Tables 2–3. No
+      author endorsement implied.
+    </footer>
+    <script type="module" src="/src/detail.ts"></script>
   </body>
 </html>

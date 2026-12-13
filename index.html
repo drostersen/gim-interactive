@@ -7,10 +7,10 @@
     <link rel="icon" href="data:," />
     <title>GiM Map · Porphyry copper</title>
   </head>
-  <body>
+  <body data-page="overview">
     <header>
       <strong>GiM Map</strong>
-      <a href="#explore">Node explorer</a>
+      <a class="cta" href="stages.html">Detailed stage map →</a>
       <button id="theme"></button>
     </header>
     <main>
@@ -20,40 +20,42 @@
           <h1>Geological information flow</h1>
         </div>
         <div id="filters"></div>
-        <div class="row toolbar">
-          <h2>Stage map</h2>
-          <div role="group" aria-label="Map orientation">
-            <button data-layout="vertical">↓ Vertical</button>
-            <button data-layout="horizontal">→ Horizontal</button>
-          </div>
-        </div>
-        <nav id="units" aria-label="Jump to operational unit"></nav>
-        <div
-          id="viewport"
-          tabindex="0"
-          role="region"
-          aria-label="Scrollable stage map"
-        >
-          <div id="map"></div>
-        </div>
+        <div id="map" class="clusters"></div>
         <div class="legend">
-          Select a stage name to browse its nodes or a dot to see its
-          connections. Larger dots have more connections.
+          Each dot is a node. Larger dots have more connections.<br />Select an
+          area to list its nodes, or a dot to see its connections.
         </div>
+        <a class="next" href="stages.html">
+          <span
+            ><small>Detailed view</small><b>Follow the stage map</b>All 33
+            stages in value-chain order, from target generation to
+            marketing.</span
+          >
+          <i aria-hidden="true">→</i>
+        </a>
       </section>
       <aside id="explore">
-        <div class="row">
-          <h2>Node explorer</h2>
-          <button id="reset">Reset</button>
+        <div id="browse">
+          <div class="row">
+            <h2>Node explorer</h2>
+            <button id="reset">Reset</button>
+          </div>
+          <input
+            type="search"
+            placeholder="Search nodes or stages…"
+            aria-label="Search nodes or stages"
+          />
+          <div id="areas"></div>
+          <p id="summary" role="status"></p>
+          <div id="results"></div>
         </div>
-        <input
-          type="search"
-          placeholder="Search nodes or stages…"
-          aria-label="Search nodes or stages"
-        />
-        <div id="areas"></div>
-        <p id="summary" role="status"></p>
-        <div id="results"></div>
+        <div id="detail" hidden>
+          <div class="row">
+            <button id="close">← All nodes</button>
+            <button id="back">↶ Previous node</button>
+          </div>
+          <article id="article"></article>
+        </div>
       </aside>
     </main>
     <footer>
@@ -65,12 +67,6 @@
       Layout and groupings adapted, weights reconstructed from Tables 2–3. No
       author endorsement implied.
     </footer>
-    <dialog>
-      <div class="row">
-        <button id="back">← Back</button><button id="close">Close ×</button>
-      </div>
-      <article></article>
-    </dialog>
-    <script type="module" src="/src/explorer.ts"></script>
+    <script type="module" src="/src/overview.ts"></script>
   </body>
 </html>

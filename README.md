@@ -2,9 +2,9 @@
 
 An interactive, single-page view of the **Geological Information in the Mining Value Chain Map (GiM Map)** for porphyry copper mines: 526 information nodes and 3,192 directed connections, arranged stage by stage from exploration through mining, mineral processing and closure.
 
-Static site, no backend: TypeScript, SVG overview and Canvas stage map, built with Vite.
+Static site, no backend: TypeScript and SVG, built with Vite.
 
-The front page groups stages by the four operational units in §3.1. The stage map runs vertically on small screens and horizontally on larger screens, with a direction toggle. Dot size reflects total degree, capped to fit dense stages. Jump to an operational unit, select a stage or search the node explorer, then inspect a node for directed inputs, outputs and full traces. Light and dark modes follow the device until overridden.
+The front page (`index.html`) groups nodes into the four operational units in §3.1 as clusters. A prominent link leads to the detailed stage map (`stages.html`), which lays out all 33 stages in value-chain order: vertical on small screens, horizontal on larger ones, with a direction toggle. On both pages, selecting a node opens its record inside the side panel (inputs, outputs, full upstream/downstream traces) without covering the map, and the map keeps its connections highlighted. Light and dark modes follow the device until overridden.
 
 Node type groups the original workbook categories for browsing (e.g. Datasets covers inputs, outputs and interpretive data). Data class uses the separate classification in §2.4, including a test-based group with individual robustness classes shown on inspection. Selections within each row are alternatives; both rows must match. Connection counts include any edge touching a match, counted once.
 
@@ -21,12 +21,12 @@ This is an unaffiliated reading aid. It is not published or endorsed by the auth
 
 ## What it does
 
-- **Map** — one column per stage, four operational units left to right, edges drawn as directed curves. Unit names stay pinned to the top of the viewport at any zoom.
-- **Inspect** — hover for a summary, click for the full record: type, certainty weight, in/out degree, and clickable lists of every input and output.
-- **Trace** — explore nodes reachable downstream or upstream. Feedback loops mean a trace can reach most of the graph.
-- **Filter** — by operational unit and by certainty tier; labels appear once you are zoomed in far enough to read them.
-- **Colour** — by operational unit, or by certainty (empirical 5 / calculated 3 / interpretive 1, plus test-based classes).
-- **Share** — the URL carries the selected node and trace mode, e.g. `#node=369&trace=down`.
+- **Overview** — four operational-unit clusters; select one to list its nodes.
+- **Stage map** — every stage in order, edges drawn as directed curves, with jumps to each unit.
+- **Inspect** — the side panel shows type, certainty weight, in/out degree, and clickable inputs and outputs; the selected node's links stay highlighted on the map.
+- **Trace** — list nodes reachable upstream or downstream. Feedback loops mean a trace can reach most of the graph.
+- **Filter** — node type and data class (§2.4), combinable.
+- **Share** — the URL carries the selected node and trace mode, e.g. `#node=369&trace=down`, on either page.
 
 ## Run it
 
@@ -59,10 +59,10 @@ The same script is where the published workbook's colour and size columns are ca
 
 ```
 index.html            markup and panel scaffolding
-src/main.ts           state, interaction, panels, URL hash
+src/explorer.ts       shared filters, node panel, URL hash
+src/clusters.ts       overview: four operational-unit clusters
+src/stage-map.ts      detailed stage map, vertical / horizontal
 src/graph.ts          data loading, palettes, tiers, tracing, search
 src/layout.ts         stage columns + barycentre crossing reduction
-src/render.ts         canvas renderer
-src/style.css
 tools/build-data.py   xlsx -> json, with the weight fix
 ```
