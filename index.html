@@ -18,8 +18,16 @@
         <div class="intro">
           <small>Porphyry copper · Mining value chain</small>
           <h1>Geological information flow</h1>
+          <p class="lede">
+            How geological data moves through a generic open-pit porphyry copper
+            mine, from the first drill hole to the smelter. Each dot is one
+            piece of information (a dataset, test, model, process or report) and
+            each line shows where it is used next: 526 nodes and 3,192 directed
+            connections from the GiM Map of Marín et al. (2026).
+          </p>
         </div>
         <div id="filters"></div>
+        <div id="story" hidden aria-live="polite"></div>
         <div id="map" class="clusters"></div>
         <div class="legend">
           Each dot is a node. Larger dots have more connections.<br />Select an
@@ -33,6 +41,20 @@
           >
           <i aria-hidden="true">→</i>
         </a>
+        <section class="findings" aria-labelledby="findings">
+          <small>From the paper</small>
+          <h2 id="findings">Walk through the worked examples</h2>
+          <div id="stories"></div>
+          <h2>Which models rest on the strongest inputs?</h2>
+          <p class="fine">
+            Input-support score for the 26 models (Table 6): each incoming test
+            or data input counts by its certainty weight, from 5 (empirical or
+            highly robust) down to 1 (interpretive). Recomputed from the
+            published node and edge lists, matching the paper for all 26 models.
+            Select a model to see its inputs.
+          </p>
+          <div id="models"></div>
+        </section>
       </section>
       <aside id="explore">
         <div id="browse">

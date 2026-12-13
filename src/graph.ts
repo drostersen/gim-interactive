@@ -6,7 +6,8 @@ export type Unit =
   | "Mine Plan Optimization"
   | "Metallurgical Process Optimization";
 
-export type Tier = "Empirical" | "Calculated/Derived" | "Interpretive" | "Test" | "Unscored";
+export type Tier =
+  "Empirical" | "Calculated/Derived" | "Interpretive" | "Test" | "Unscored";
 
 export interface GimNode {
   id: number;
@@ -76,7 +77,13 @@ export const TIER_LABELS: Record<Tier, string> = {
   Unscored: "Unscored",
 };
 
-export const TIERS: Tier[] = ["Empirical", "Calculated/Derived", "Interpretive", "Test", "Unscored"];
+export const TIERS: Tier[] = [
+  "Empirical",
+  "Calculated/Derived",
+  "Interpretive",
+  "Test",
+  "Unscored",
+];
 
 export function tierOf(node: GimNode): Tier {
   if (node.category === "Test") return "Test";

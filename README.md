@@ -26,6 +26,10 @@ This is an unaffiliated reading aid. It is not published or endorsed by the auth
 - **Inspect** — the side panel shows type, certainty weight, in/out degree, and clickable inputs and outputs; the selected node's links stay highlighted on the map.
 - **Trace** — list nodes reachable upstream or downstream. Feedback loops mean a trace can reach most of the graph.
 - **Filter** — node type and data class (§2.4), combinable.
+- **Model input support** — the paper's Table 6 recomputed from the node and edge lists (Eq. 2): all 26 scores and the quartiles (Q1 = 67.25, Q3 = 129) match the published values exactly, which also confirms the weight reconstruction below. Shown as a ranked chart and in each model's panel.
+- **Walkthroughs** — the paper's two worked examples as step-by-step highlights: the 3% bulk-density error (§5, Table 7, with a density slider that reproduces Table 7 at 2.60 t/m³) and hyperspectral data across the chain (§3.3, Fig. 4 A–F). Links like `#story=density&step=4` open a step directly.
+- **Unit notes** — selecting a unit or stage shows a summary from §3.2 and the unit's empirical / calculated / interpretive mix (§4.1, matching Fig. 5).
+- **Test class** — selecting Test-based opens the five robustness classes from Table 3.
 - **Share** — the URL carries the selected node and trace mode, e.g. `#node=369&trace=down`, on either page.
 
 ## Run it
@@ -61,6 +65,8 @@ The same script is where the published workbook's colour and size columns are ca
 index.html            markup and panel scaffolding
 src/explorer.ts       shared filters, node panel, URL hash
 src/clusters.ts       overview: four operational-unit clusters
+src/paper.ts          model scores, data mix, walkthrough content
+src/findings.ts       model chart and walkthrough player
 src/stage-map.ts      detailed stage map, vertical / horizontal
 src/graph.ts          data loading, palettes, tiers, tracing, search
 src/layout.ts         stage columns + barycentre crossing reduction

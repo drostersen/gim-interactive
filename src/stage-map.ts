@@ -94,6 +94,10 @@ export class StageMap implements View {
     return this.columns[area].stage;
   }
 
+  areaUnit(area: number) {
+    return units.indexOf(this.columns[area].unit);
+  }
+
   private jump(index: number) {
     const value = index * this.step;
     this.viewport.scrollTo(

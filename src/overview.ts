@@ -1,4 +1,8 @@
 import { ClusterMap } from "./clusters";
 import { get, startExplorer } from "./explorer";
+import { startFindings } from "./findings";
 
-startExplorer((inspect) => new ClusterMap(get("map"), inspect));
+const explorer = startExplorer(
+  (inspect) => new ClusterMap(get("map"), inspect),
+);
+startFindings(explorer);

@@ -63,6 +63,10 @@ export class ClusterMap implements View {
     return names[area];
   }
 
+  areaUnit(area: number) {
+    return area;
+  }
+
   draw(matches: Set<number>, area: number) {
     const paths = ["", "", ""];
     for (const [s, t] of edges) {

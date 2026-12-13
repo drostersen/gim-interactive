@@ -38,7 +38,9 @@ const BAND_GAP = 84;
 /** "3. Drill Processing" -> { num: 3, label: "Drill Processing" } */
 function splitStage(stage: string): { num: number; label: string } {
   const match = /^(\d+)\.\s*(.*)$/.exec(stage);
-  return match ? { num: Number(match[1]), label: match[2] } : { num: 999, label: stage };
+  return match
+    ? { num: Number(match[1]), label: match[2] }
+    : { num: 999, label: stage };
 }
 
 /** One column per stage, in stage order, grouped by operational unit. */
@@ -141,14 +143,16 @@ export function computeLayout(): Layout {
         }
         desired.set(
           id,
-          neighbours.reduce((sum, other) => sum + pos.get(other)!.y, 0) / neighbours.length,
+          neighbours.reduce((sum, other) => sum + pos.get(other)!.y, 0) /
+            neighbours.length,
         );
       }
 
       const sorted = [...column.nodes].sort(
         (a, b) => desired.get(a)! - desired.get(b)! || a - b,
       );
-      const mean = sorted.reduce((sum, id) => sum + desired.get(id)!, 0) / sorted.length;
+      const mean =
+        sorted.reduce((sum, id) => sum + desired.get(id)!, 0) / sorted.length;
       const start = mean - ((sorted.length - 1) / 2) * SPACING;
       sorted.forEach((id, i) => {
         pos.get(id)!.y = start + i * SPACING;
